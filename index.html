@@ -417,6 +417,20 @@ window.addEventListener('message', function(ev) {
     .skill,.project,.contact-card{padding:clamp(0.875rem, 2.5vw, 1rem);min-width:0}
     .status{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid rgba(79,251,255,.18);font-size:var(--text-small);text-transform:uppercase;letter-spacing:.14em;color:var(--accent);background:rgba(79,251,255,.06);max-width:100%;flex-wrap:wrap}
     .status::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--accent);flex-shrink:0}
+
+    /* Contact category labels: gold text treatment, distinct from clickable links. */
+    .contact-card > .status{
+      display:inline-block;
+      padding:0 0 5px;
+      border:0;
+      border-bottom:1px solid rgba(255,209,102,.5);
+      background:transparent;
+      color:#FFD166;
+      font-weight:700;
+      letter-spacing:.18em;
+      line-height:1.2;
+    }
+    .contact-card > .status::before{display:none;content:none}
     .skill h3,.project h3,.contact-card h3{margin:clamp(0.75rem, 2.5vw, 0.875rem) 0 clamp(0.5rem, 2vw, 0.625rem);font-size:var(--text-h3);text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
     .project p,.contact-card p,.skill p{margin:0 0 clamp(0.5rem, 2vw, 0.625rem);color:var(--muted);line-height:1.6;font-size:var(--text-body);overflow-wrap:anywhere}
     .subgrid{display:grid;gap:8px;margin-top:12px;min-width:0}
@@ -452,7 +466,29 @@ window.addEventListener('message', function(ev) {
     .philosophy{display:grid;gap:clamp(0.5rem, 2vw, 0.625rem)}
     .quote{padding:clamp(0.75rem, 2.5vw, 0.875rem) clamp(0.875rem, 2.5vw, 1rem);border-left:2px solid var(--accent);background:rgba(79,251,255,.05);font-size:var(--text-body);color:var(--text);overflow-wrap:anywhere}
 
-    .contact-card a{display:inline-flex;align-items:center;gap:10px;margin-top:6px;color:var(--accent);text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:var(--text-btn);flex-wrap:wrap;overflow-wrap:anywhere}
+    /* Contact links use the same compact HUD treatment as the status tags. */
+    .contact-card a{
+      display:inline-flex;align-items:center;gap:8px;
+      margin-top:6px;padding:6px 8px;
+      border:1px solid rgba(79,251,255,.18);
+      background:rgba(79,251,255,.06);
+      color:var(--accent);text-decoration:none;
+      text-transform:uppercase;letter-spacing:.14em;
+      font-size:var(--text-small);font-weight:600;
+      max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere;
+      transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+    }
+    .contact-card a::before{
+      content:"";width:7px;height:7px;border-radius:999px;
+      background:var(--accent);flex-shrink:0;
+    }
+    .contact-card a:hover,.contact-card a:focus-visible{
+      background:rgba(79,251,255,.12);
+      border-color:rgba(79,251,255,.55);
+      box-shadow:0 0 12px rgba(79,251,255,.12);
+      outline:none;
+    }
+    .contact-card a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
     .contact-card:hover,.skill:hover,.project:hover{transform:translateY(-2px);transition:transform .28s ease, border-color .28s ease; border-color:rgba(79,251,255,.34)}
 
     .footer{
@@ -729,9 +765,9 @@ window.addEventListener('message', function(ev) {
           <p>Futuristic contact cards with subtle unlock-hover behavior.</p>
         </div>
         <div class="contact-grid">
-          <article class="contact-card">contact</span><h3>Email</h3><p>jeandersongabriel2008@gmail.com, Please use this Gmail address for contact and proposals, as it is my professional Gmail account. </p><a href="#">Open Channel</a></article>
-          <article class="contact-card"><span class="status">Career</span><h3>LinkedIn</h3><p>Career timeline, technical positioning and ongoing professional development https://www.linkedin.com/in/jeanderson-gabriel-7a20382ba/ </p><a href="#">Access Profile</a></article>
-          <article class="contact-card"><span class="status">My GIT</span><h3>GitHub</h3><p>Code archive, experiments and practical learning progress across projects in here https://github.com/Jeanzz-Gith </p><a href="#">View Repositories</a></article>
+          <article class="contact-card"><span class="status">contact</span><h3>Email</h3><p>jeandersongabriel2008@gmail.com, Please use this Gmail address for contact and proposals, as it is my professional Gmail account. </p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=jeandersongabriel2008%40gmail.com" target="_blank" rel="noopener noreferrer">Open Channel</a></article>
+          <article class="contact-card"><span class="status">Career</span><h3>LinkedIn</h3><p>Career timeline, technical positioning and ongoing professional development https://www.linkedin.com/in/jeanderson-gabriel-7a20382ba/ </p><a href="https://www.linkedin.com/in/jeanderson-gabriel-7a20382ba/" target="_blank" rel="noopener noreferrer">Access Profile</a></article>
+          <article class="contact-card"><span class="status">My GIT</span><h3>GitHub</h3><p>Code archive, experiments and practical learning progress across projects in here https://github.com/Jeanzz-Gith </p><a href="https://github.com/Jeanzz-Gith" target="_blank" rel="noopener noreferrer">View Repositories</a></article>
         </div>
       </section>
     </main>
